@@ -186,7 +186,7 @@ Tube ETL-transformed graph data indices have more flexibility for control. By de
 However, Tube ETL-transformed graph data indices can be set to have the following access controls using the `tier_access_level` in the global config ([you can see the Guppy documentation about this here](https://github.com/uc-cdis/guppy/tree/master#tiered-access)):  
 
 * **Control access based on project**, matching the access level of the graph data. This can be set with **`tier_access_level: private`**. This is the default configuration.
-* **Control access based on project**, but allow **open access to aggregated data**. This can be set with **`tier_access_level: regular`** and further configured through the `tier_access_limit` setting. This allows users without project access to explore aggregated data, while protecting controlled data by restricting access to individual records. If the number of records is below the `tier_access_limit`, aggregated data is restricted as well: for example, if the query filters applied would reduce the aggregated results to a single record, a user without access will not see any aggregated data.
+* **Control access based on project**, but allow **open access to aggregated data**. This can be set with **`tier_access_level: regular`** and further configured through the `tier_access_limit` setting. This allows users without project access to explore aggregated data, while protecting controlled data by restricting access to individual records. If the aggregated number of records for a query is below the `tier_access_limit`, the aggregated data is restricted, as well: for example, if the query filters applied would reduce the aggregated results to a single record, a user without access to the project will not see any aggregated data.
 * **Open access**, even if the graph data is controlled-access. This can be set with **`tier_access_level: libre`**. You might want to do this if the transformation provides further anonymization to the data.  
 
 In addition to using the site-wide global `tier_access_limit` property as described above, Gen3 users also have the **option to set `tier_access_limit` individually for each index**. [This is described in the Guppy documentation](https://github.com/uc-cdis/guppy/blob/master/doc/index_scoped_tiered_access.md).  
@@ -279,6 +279,7 @@ You can see information about how to set up page protection in the [Frontend-Fra
 
 Gen3 also has a service, [Requestor, that allows users to request access to resources](https://github.com/uc-cdis/requestor) and allows operators to grant access in a programmatic, auditable manner that maintains logs of requests and approvals. It bypasses the need to add users to the user.yaml and grants (and can also remove) policies directly to a user in the platform. You can use Requestor to manage access for anything that can be defined as a resource.  
 
+*Want to learn more about the user.yaml to control access? Check out [our User.yaml Guide in the Fence repo](https://github.com/uc-cdis/fence/blob/master/docs/additional_documentation/user.yaml_guide.md)!*
+
 *Did you enjoy this post? You can find other posts in the How does Gen3 series at [https://docs.gen3.org/blog/category/how-does-gen3/](https://docs.gen3.org/blog/category/how-does-gen3/).*
 
-[TODO: could link to https://github.com/uc-cdis/fence/blob/master/docs/additional_documentation/user.yaml_guide.md "for more information"]
