@@ -151,7 +151,7 @@ It’s ready when the output indicates the condition is met.
 
      If you do not see `condition met`, it means the pod isn’t healthy. This could be for a variety of reasons (e.g., not able to pull images, out of space); the message that appears instead of `condition met` should help point toward the problem.
 
-## Obtain certificate and create K8s secret
+## Obtain a TLS certificate
 
 !!! local "Local deployment with no SSL certificate"
 
