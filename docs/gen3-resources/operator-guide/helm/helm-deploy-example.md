@@ -360,7 +360,7 @@ global: ...
 portal:
     resources:
         requests:
-        cpu: "0.2"
+            cpu: "0.2"
             memory: 100Mi
     image:
         repository: quay.io/cdis/data-portal-prebuilt
