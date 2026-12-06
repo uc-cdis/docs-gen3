@@ -100,6 +100,7 @@ EOF
 ```
 
 This output indicates it is working:
+
 ```
 Creating cluster "kind" ...
 ...
@@ -126,6 +127,7 @@ kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main
 The manifest contains kind-specific patches to forward the hostPorts to the ingress controller, set taint tolerations, and schedule it to the custom labeled node.
 
 This output is what is expected when successfully created:
+
 ```
 namespace/ingress-nginx created
 serviceaccount/ingress-nginx created
@@ -175,7 +177,7 @@ sudo certbot certonly --manual --preferred-challenges=dns -d user.dev-site.net
 Here is the expected output from this command. Note that it will ask you to create a DNS TXT record to verify domain ownership - don’t press Enter until you have verified that the DNS TXT record is published (see below)
 
 ```
-(base) saravolkdegarcia@Saras-MacBook-Pro ~ % sudo certbot certonly --manual --preferred-challenges=dns -d user.dev-site.net
+(base) computer@users-MacBook-Pro ~ % sudo certbot certonly --manual --preferred-challenges=dns -d user.dev-site.net
 Password:
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 Enter email address (used for urgent renewal and security notices)
@@ -254,7 +256,9 @@ Once you have a certificate, you can use this to create a minimal Gen3 values.ya
 
     You will need a Gen3 values.yaml to provide your SSL certificate and point to your host site. Use the instructions in this sections to create one.
 
-A minimal values.yaml will have a `global` section with nested `hostname` and `tls` sections. (I have elided most of the key and certificate body, but left the structure visible so you can see how it was organized.) Note that there is one private key, but two certificates in my example. You may have more or fewer certificates; be sure you include all certificates from your output. (These should have all the certificates in the SSL certificate chain.)
+A minimal values.yaml will have a `global` section with nested `hostname` and `tls` sections. (I have elided most of the key and certificate body, but left the structure visible so you can see how it was organized.) Note that there is one private key, but two certificates in my example. You may have more or fewer certificates; be sure you include all certificates from your output. (These should have all the certificates in the SSL certificate chain.)  
+
+>For minimal local deployment, we can add secrets to the values.yaml. However, best practices are to use a secrets manager. You can see an example of how the secret values are handled in a [prod deployment here](https://github.com/uc-cdis/gen3-gitops/blob/96648e3ae67a137c080747acf4b7e2824c5d2188/unfunded/caninedc.org/values/values.yaml#L13-L17). If you have secrets in your values.yaml, be sure it is protected!  
 
 ```
 global:
@@ -284,7 +288,7 @@ The output from these `cat` commands will be the key and certificate values that
 
 !!! warning "Security Note"
 
-     Remember to keep your key private! Protect the values.yaml from public view.
+     Remember to keep your key private! Use a secrets manager to keep secrets off your values.yaml, or protect the values.yaml from public view.
 
 ### Adding to the Gen3 values.yaml later
 
@@ -455,7 +459,7 @@ global:
     hostname: user.dev-site.net
 
     tls:
-        [key and cert info]
+        # paste your key and cert here (see above)
 
     # Deploy postgres/elasticsearch in same deployment for development purposes.
     dev: true
